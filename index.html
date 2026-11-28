@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#08080c" />
+  <meta name="description" content="从字库随机抽四个字，选个格式炸成搞笑词汇；疯狂模式层层递归，炸出一整段鬼话。" />
+  <title>炸绷器 · 随机搞笑词汇生成</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff3d5f'/%3E%3Cstop offset='1' stop-color='%23ffb703'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%231b0710'%3E%E7%82%B8%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">炸</span>
+        <div class="brand-text">
+          <h1>炸绷器</h1>
+          <p>四个字，炸出一个离谱新词</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="view pick-view" id="pickView" aria-label="抽字与选择格式">
+        <div class="chars" id="chars" role="group" aria-label="本次抽到的四个字"></div>
+        <button type="button" class="reroll" id="rerollBtn">换四个字</button>
+
+        <div class="section-head">
+          <h2>选个配方</h2>
+          <span>点一下直接出词</span>
+        </div>
+
+        <div class="formats" id="formats"></div>
+
+        <button type="button" class="crazy-btn" id="crazyBtn">
+          <span class="crazy-title">疯狂模式</span>
+          <span class="crazy-sub">层层递归嵌套，炸出一整段鬼话</span>
+        </button>
+
+        <p class="tip">点配方即出词并自动复制 · 不满意随时换字</p>
+      </section>
+
+      <section class="view result-view" id="resultView" aria-label="生成结果" hidden>
+        <div class="result-card">
+          <div class="result-head">
+            <span class="result-tag" id="resultTag"></span>
+            <span class="result-chars" id="resultChars"></span>
+          </div>
+          <p class="result-text" id="resultText"></p>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="primary" id="copyBtn">复制文案</button>
+          <button type="button" class="secondary" id="shareBtn" hidden>分享</button>
+        </div>
+
+        <div class="result-links">
+          <button type="button" class="link" id="backBtn">← 重新选格式</button>
+          <button type="button" class="link" id="againBtn">换一批再炸 →</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">灵感来自 Apple 快捷指令「炸绷器」</footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
